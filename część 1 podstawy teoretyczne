@@ -1,0 +1,122 @@
+Czym jest w ogóle baza danych ?
+Baza danych to zwyczajnie zbiór informacji które są w rozsądny sposób poukładane.
+W jaki sposób te dane są uporządkowane ?
+Bazy danych składają sie z wierszy i kolumn
+W kolumnach daje sie wartości te kolumny tworzymy sami i tworzymy ich tyle ile potrzebujemy w naszym projekcie 
+
+
+Rekord to pojedynczy wiersz w tabeli (krotka) można powiedzieć że rekord to jeden obiekt z wszystkimi opisującymi go cechami
+
+Pole inaczej atrybut to część tabeli przechowująca jednostkowe dane np nazwisko konkretnej osoby w tabeli
+
+Klucz podstawowy sprawia że system zabrania tworzenia duplikatów danych.
+
+Jak łączyć tabele ? 
+Za pomocą relacji tak naprawdę w jezyku sql mamy do czynienia z relacyjnym modelem zarządzania bazami danych
+
+DBMS = Database Management System
+
+Czego dziś sie dowiaduje ?
+SELECT * FROM Pracownicy Oznacza wybierz (ta gwiazdka znaczy wybiez wszystko) z tabeli i np tu tabela nazywałaby się Pracownicy
+
+TRENING NA STRONIE  https://freesql.com/
+
+#zad 1
+Wszystko o pracownikach: Wyświetl wszystkie kolumny i wszystkie wiersze z tabeli hr.employees.
+odp 
+select * from HR.EMPLOYEES
+
+#zad 2
+Wybrane kolumny: Wyświetl tylko imię (first_name), nazwisko (last_name) oraz pensję (salary) wszystkich pracowników.
+odp 
+select FIRST_NAME,LAST_NAME,SALARY from HR.EMPLOYEES
+
+#zad 3
+Proste filtrowanie: Wyświetl imię, nazwisko i pensję pracowników, którzy zarabiają więcej niż 10000.
+
+select FIRST_NAME,LAST_NAME,SALARY from HR.EMPLOYEES WHERE SALARY>10000
+
+#zad 4
+Filtrowanie po tekście: Znajdź wszystkich pracowników, którzy pracują na stanowisku (job_id) 'IT_PROG'. (Pamiętaj o pojedynczych apostrofach i wielkości liter!)
+
+select * from HR.EMPLOYEES WHERE JOB_ID='IT_PROG'
+
+#zad 5
+Sortowanie: Wyświetl imię, nazwisko i pensję wszystkich pracowników, sortując wynik od najlepiej zarabiających do najgorzej (malejąco).
+W języku SQL możesz sortować wynik zapytania stosując klauzulę ORDER BY. Sortowanie może odbywać się po jednej,
+bądź wielu kolumnach. Dodatkowo możesz wskazać czy posortowane dane mają być wyświetlane w kolejności:
+
+ASC – rosnącej (domyślne ustawienie)
+DESC – malejącej
+
+select first_name,last_name,salary from HR.EMPLOYEES order by salary desc
+
+#zad 6
+Unikalne wartości: Wyświetl listę wszystkich unikalnych identyfikatorów działów (department_id), w których zatrudnieni są pracownicy (bez duplikatów).''
+Słówko DISTINCT służy w SQL do usuwania duplikatów (powtarzających się wierszy) z wyniku zapytania.
+
+SELECT DISTINCT DEPARTMENT_ID
+FROM HR.EMPLOYEES;
+
+
+#zad 7
+Zakres wartości (BETWEEN): Wyświetl imię, nazwisko i pensję pracowników, których pensja mieści się w przedziale od 5000 do 8000 włącznie.
+select FIRST_NAME,lAST_NAME,SALARY FROM HR.EMPLOYEES WHERE SALARY
+ BETWEEN 5000 AND 8000
+
+#zad8
+Wyświetl pracowników, którzy pracują w działach o numerach 60, 90 lub 100.
+
+
+Operator IN w SQL działa jak sprawdzanie, czy wartość z kolumny znajduje się na podanej liście konkretnych wartości. 
+Możesz o nim myśleć jak o krótszym, dużo wygodniejszym zapisie wielu warunków OR.
+
+select FIRST_NAME,LAST_NAME,DEPARTMENT_ID from HR.EMPLOYEES
+ WHERE DEPARTMENT_ID IN(60,90,100)
+
+
+
+#zad 9
+Znajdź pracowników, których nazwisko (last_name) zaczyna się na literę 'S' (tu przyda się operator LIKE).
+Operator LIKE w SQL służy do szukania tekstu po wzorcu (czyli gdy nie znasz całego słowa albo chcesz znaleźć wszystkie wiersze pasujące do jakiegoś fragmentu).
+
+Zwykły znak równości = szuka dokładnego dopasowania (np. last_name = 'Smith'), a LIKE pozwala używać tzw. symboli wieloznacznych (wildcards):
+1. Procent % (dowolna liczba znaków)
+
+Oznacza: "w tym miejscu może być zero, jeden albo bardzo wiele dowolnych znaków".
+
+    'S%' – zaczyna się na literę S (np. Smith, Stiles, S)
+
+    '%s' – kończy się na literę s (np. Jones, Higgins)
+
+    '%a%' – zawiera literę a gdziekolwiek w środku (np. Taylor, Grant, Abel)
+
+    'S%h' – zaczyna się na S i kończy na h (np. Smith)
+
+select FIRST_NAME,LAST_NAME FROM HR.EMPLOYEES WHERE LAST_NAME LIKE 'S%'
+
+
+#zad10
+Wartości puste (IS NULL): Wyświetl imię, nazwisko i prowizję (commission_pct) tych pracowników, którzy mają przyznaną prowizję (czyli kolumna nie jest pusta).
+ 
+select FIRST_NAME,LAST_NAME FROM HR.EMPLOYEES where COMMISSION_PCT IS NOT NULL
+
+Oto krótki, gotowy opis do wklejenia do dokumentacji lub notatek:
+Obsługa wartości NULL (IS NULL / IS NOT NULL)
+
+    NULL oznacza brak danych (wartość nieznaną) – nie jest to 0 ani pusty ciąg znaków.
+
+    IS – operator służący do sprawdzania obecności wartości NULL. Standardowe operatory porównania (=, !=, <>) nie działają poprawnie z NULL.
+
+    IS NULL – zwraca wiersze, w których dana kolumna nie zawiera żadnej wartości (jest pusta).
+
+    IS NOT NULL – zwraca wiersze, w których dana kolumna zawiera dowolną wartość (nie jest pusta).
+
+Przykład (Oracle SQL):
+SQL
+
+-- Pracownicy bez prowizji
+SELECT first_name, last_name FROM hr.employees WHERE commission_pct IS NULL;
+
+-- Pracownicy z przyznaną prowizją
+SELECT first_name, last_name FROM hr.employees WHERE commission_pct IS NOT NULL;
