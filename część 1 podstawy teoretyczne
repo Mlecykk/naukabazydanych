@@ -120,3 +120,12 @@ SELECT first_name, last_name FROM hr.employees WHERE commission_pct IS NULL;
 
 -- Pracownicy z przyznaną prowizją
 SELECT first_name, last_name FROM hr.employees WHERE commission_pct IS NOT NULL;
+
+#zad11
+Obliczenia i aliasy: Wyświetl imię, nazwisko, miesięczną pensję oraz obliczoną roczną pensję (salary * 12) jako nową kolumnę o nazwie Pensja_Roczna.
+
+select FIRST_NAME,LAST_NAME,SALARY,SALARY*12 AS pensja_roczna
+FROM HR.EMPLOYEES
+
+to SALARY*12 AS pensja_roczna robi coś takiego że mnoży 12x pensje co jest oczywiste ale też tworzy nową tabele która ma nagłówek pensja_roczna i ona pozwala zapisać
+w nowej kolumnie pensje_roczne
